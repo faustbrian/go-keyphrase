@@ -301,7 +301,7 @@ func Parse(encoded []byte, policy Policy) (Parsed, error) {
 			return Parsed{}, &Error{Code: CodeInvalidPhrase}
 		}
 		parsed.Suffix = append(keyphrase.Secret(nil), remaining[position+len(separator):]...)
-		remaining = remaining[:position]
+		remaining = remaining[:position] //nolint:nilaway // LastIndex bounds position by len(remaining), and reslicing a nil slice within its length cannot panic.
 	}
 
 	parts := strings.Split(string(remaining), policy.Separator)
