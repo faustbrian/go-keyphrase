@@ -127,7 +127,7 @@ func TestGenerationFailureStagesReturnNoPhrase(t *testing.T) {
 	list := internalList(t, []string{"alpha", "bravo"})
 	base := Policy{WordList: list, Words: 2, Separator: "-"}
 	failingSelector, _ := keyphrase.NewSelector(errorSource{})
-	generator, _ := NewGenerator(failingSelector)
+	generator := internalGenerator(t, failingSelector)
 	if secret, err := generator.generateAffix(context.Background(), nil); secret != nil || err != nil {
 		t.Fatalf("generateAffix(nil) = %v, %v", secret, err)
 	}
@@ -142,7 +142,7 @@ func TestGenerationFailureStagesReturnNoPhrase(t *testing.T) {
 	prefixPolicy := base
 	prefixPolicy.Prefix = affix
 	selector, _ := keyphrase.NewSelector(keyphrasetest.NewSource([]byte{0, 0}))
-	generator, _ = NewGenerator(selector)
+	generator = internalGenerator(t, selector)
 	if secret, err := generator.Generate(context.Background(), prefixPolicy); secret != nil || errorCode(err) != CodeRandomness {
 		t.Fatalf("Generate(prefix failure) = %v, %v", secret, err)
 	}
@@ -150,7 +150,7 @@ func TestGenerationFailureStagesReturnNoPhrase(t *testing.T) {
 	suffixPolicy := prefixPolicy
 	suffixPolicy.Suffix = affix
 	selector, _ = keyphrase.NewSelector(keyphrasetest.NewSource([]byte{0, 0, 0}))
-	generator, _ = NewGenerator(selector)
+	generator = internalGenerator(t, selector)
 	if secret, err := generator.Generate(context.Background(), suffixPolicy); secret != nil || errorCode(err) != CodeRandomness {
 		t.Fatalf("Generate(suffix failure) = %v, %v", secret, err)
 	}
@@ -161,7 +161,7 @@ func TestParsingFailureMatrix(t *testing.T) {
 
 	list := internalList(t, []string{"alpha", "bravo"})
 	base := Policy{WordList: list, Words: 2, Separator: "-"}
-	if _, err := Parse(nil, Policy{}); errorCode(err) != CodeInvalidPolicy {
+	if _, err := Parse([]byte{}, Policy{}); errorCode(err) != CodeInvalidPolicy {
 		t.Fatalf("Parse(policy) code = %q", errorCode(err))
 	}
 	if _, err := Parse([]byte{0xff}, base); errorCode(err) != CodeInvalidPhrase {
@@ -207,6 +207,15 @@ func TestParsingFailureMatrix(t *testing.T) {
 	if parsed, err := Parse(maximumPhrase, maximumPolicy); err != nil || len(parsed.Words) != maxWords {
 		t.Fatalf("Parse(maximum phrase) words = %d, error = %v", len(parsed.Words), err)
 	}
+}
+
+func internalGenerator(t *testing.T, selector *keyphrase.Selector) *Generator {
+	t.Helper()
+	generator, err := NewGenerator(selector)
+	if err != nil {
+		t.Fatalf("NewGenerator() error = %v", err)
+	}
+	return generator
 }
 
 func internalList(t *testing.T, words []string) *wordlist.List {
