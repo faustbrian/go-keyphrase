@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "bip39/bip39.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "4a342b726232680f8d2be43354636ac65790215c90cce53129f1f71d9d5538f9",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "bip39/bip39_internal_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "b4d3bb1b940a6bafd330079fcc0be9f5de095a3b24ccd5d2907b69b3f1c585f3",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "bip39/bip39_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "57983db206b4b21ec11418200187883880f5df3f0c5a2390c72b61c3b01f55fc",
+      "count": 3
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "bip39/bip39_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "d698e9cdf5a63e85728c655b9d77b44c05c920e3d3145b8f65c8942b997e7bed",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "bip39/interoperability_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "0a6cd27200b1d9bca4cb11bdf4f03a43bcce355e7a60c524c2ef28e9d822aa83",
+      "count": 2
+    }
+  ]
+}
