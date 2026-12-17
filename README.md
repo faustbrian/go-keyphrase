@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-keyphrase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-keyphrase/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-keyphrase/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-local_and_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-keyphrase/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-keyphrase/v2)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-keyphrase?sort=semver)](https://github.com/faustbrian/go-keyphrase/releases)
@@ -123,8 +122,8 @@ five-minute example. It is compiled and run by the Go example test gate.
 ## Security status
 
 The repository runs official vectors, independent interoperability fixtures,
-property tests, statistical smoke tests, fuzz targets, race tests, mutation
-tests, and embedded-list integrity checks. An independent agent cryptographic
+property tests, statistical smoke tests, fuzz targets, race tests, and
+embedded-list integrity checks. An independent agent cryptographic
 design review approved the v2 source at
 `4185b83263be3b13aa26ff0ec84c8dfd5d16c174`; this is not a human
 third-party certification. The [review record](docs/security-review.md)
@@ -144,18 +143,11 @@ available through [troubleshooting](docs/troubleshooting.md), the [FAQ](docs/faq
 [support](SUPPORT.md), [security reporting](SECURITY.md), the
 [changelog](CHANGELOG.md), and the [license](LICENSE).
 
-For ecosystem-wide construction, ownership, lifecycle, and composition
-guidance, see the versioned [Golib ecosystem
-index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Development
 
-Start standalone changes with `go test ./...`. With the checksum-pinned public
-verifier declared by `.golib.yaml`, `make check` and `make ci` select bounded
-local verification; `make check-full` preserves explicit full assurance. See
-[contributor verification](CONTRIBUTING.md#verification) for focused 2s fuzzing,
-optional single-package mutation and relevant security, conformance and release
+Start standalone changes with `go test ./...`. Run `scripts/check.sh` for the
+same checks CI runs. See [contributor verification](CONTRIBUTING.md#verification)
+for focused 2s fuzzing and relevant security, conformance and release
 boundaries.
 
 ## License

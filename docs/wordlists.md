@@ -24,7 +24,7 @@ Exact values live in `bip39/lists.go`.
 
 ## Verification
 
-The typed test operations in `.golib.yaml` select
+The ordinary tests include
 `TestEmbeddedListsMatchPinnedMetadata` and `TestPinnedOfficialListsLoad`,
 loading embedded lists through their runtime validators. `wordlist.New`
 checks the transformed checksum and only the shape of `SourceSHA256`; it does

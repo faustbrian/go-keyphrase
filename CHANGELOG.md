@@ -5,6 +5,15 @@ Versioning after its first stable release.
 
 ## Unreleased
 
+### Changed
+
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, plus a fuzz smoke. The repository no longer
+  depends on go-library-tools; `.golib.yaml`, `modules.json`, `packages.json`,
+  the Makefile, the cspell setup, the API text baseline and the
+  `.verification` evidence are removed.
+
 ### Documentation
 
 - Clarify source-quality assumptions, approximate entropy bits versus exact
