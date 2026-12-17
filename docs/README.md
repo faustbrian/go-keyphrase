@@ -36,7 +36,6 @@ platform-specific source files or external runtime backend. See the
 ## Maintainers
 
 - [Testing and release gates](testing.md)
-- [Source documentation audit](source-documentation-audit.md)
 
 ## Project and release information
 
@@ -47,8 +46,3 @@ platform-specific source files or external runtime backend. See the
 - [Changelog](../CHANGELOG.md)
 - [License](../LICENSE)
 - [Third-party notices](../THIRD_PARTY_NOTICES.md)
-
-## Ecosystem navigation
-
-See the [versioned Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md) for package
-selection, explicit ownership, and compatibility guidance.
